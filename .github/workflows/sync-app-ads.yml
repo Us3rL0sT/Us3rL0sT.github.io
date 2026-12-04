@@ -9,6 +9,7 @@ on:
     paths:
       - app-ads.txt
       - app-ads-custom.txt
+      - privacy/ninth-floor/index.html
       - scripts/sync_app_ads.py
       - .github/workflows/sync-app-ads.yml
 
@@ -51,6 +52,7 @@ jobs:
         run: |
           mkdir -p _site
           cp app-ads.txt _site/app-ads.txt
+          install -D -m 644 privacy/ninth-floor/index.html _site/privacy/ninth-floor/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
