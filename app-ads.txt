@@ -6431,6 +6431,17 @@ yieldmo.com, 2719019867620450718, RESELLER
 zetaglobal.net, 546, RESELLER
 cas.ai, 3519ddb6-e683-46f0-b66e-2bf8f4b59db9, DIRECT
 
+# CAS.ai supplemental entries (2026-12-14)
+152media.info, 152M166, RESELLER
+adagio.io, 1442, RESELLER
+google.com, pub-7094677798399606, RESELLER, f08c47fec0942fa0
+google.com, pub-2403018226404213, RESELLER, f08c47fec0942fa0
+lunamedia.io, 6381f48c-46a9-43f7-8264-202a651be2a9, RESELLER, 524ecb396915caaf
+nexverse.ai, 24205, RESELLER
+smaato.com, 1100060573, RESELLER, 07bcf65f187117b4
+vdo.ai, 20082, DIRECT
+video.unrulymedia.com, 612539011, RESELLER
+
 # CAS.ai Updated Dec 14, 2026
 OwnerDomain=cas.ai
 cas.ai, 922e6092, DIRECT
