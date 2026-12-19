@@ -1,9 +1,33 @@
 """Combine publisher-owned entries with the current CAS list."""
 from pathlib import Path
-from urllib.request import urlopen
+from urllib.error import HTTPError
+from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 URL = 'https://cas.ai/app-ads.txt'
+MIRROR = 'https://raw.githubusercontent.com/cleveradssolutions/App-ads.txt/main/app-ads.txt'
+
+
+def download(url):
+    request = Request(url, headers={'User-Agent': 'GoldmanCo-AppAdsSync/1.0'})
+    with urlopen(request, timeout=60) as response:
+        return response.read().decode('utf-8-sig')
+
+
+def get_cas(custom, target):
+    try:
+        return download(URL)
+    except HTTPError as error:
+        if error.code != 403:
+            raise
+    print('CAS returned 403. Checking the official CAS GitHub mirror.')
+    mirror = download(MIRROR)
+    # The mirror can omit partner lines from the same dated dashboard export.
+    publisher = custom.splitlines()[0]
+    previous, marker, _ = target.read_text().partition('\n' + publisher + '\n')
+    if marker and mirror and set(mirror.splitlines()) <= set(previous.splitlines()):
+        return previous
+    return mirror
 
 
 def merge(custom, cas):
@@ -29,10 +53,9 @@ def merge(custom, cas):
 
 
 if __name__ == '__main__':
-    with urlopen(URL, timeout=60) as response:
-        cas = response.read().decode('utf-8-sig')
-    result = merge((ROOT / 'app-ads-custom.txt').read_text(), cas)
     target = ROOT / 'app-ads.txt'
+    custom = (ROOT / 'app-ads-custom.txt').read_text()
+    result = merge(custom, get_cas(custom, target))
     temporary = target.with_suffix('.tmp')
     temporary.write_bytes(result.encode('utf-8'))
     temporary.replace(target)
