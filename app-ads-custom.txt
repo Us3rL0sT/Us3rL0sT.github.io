@@ -1,3 +1,5 @@
+cas.ai, 3519ddb6-e683-46f0-b66e-2bf8f4b59db9, DIRECT
+
 #Updated 31.03.2026
 
 #Appodeal
@@ -6429,7 +6431,6 @@ yieldmo.com, 3377199372461613093, RESELLER
 yieldmo.com, 3746143199094055132, RESELLER
 yieldmo.com, 2719019867620450718, RESELLER
 zetaglobal.net, 546, RESELLER
-cas.ai, 3519ddb6-e683-46f0-b66e-2bf8f4b59db9, DIRECT
 
 # CAS.ai supplemental entries (2026-12-14)
 152media.info, 152M166, RESELLER

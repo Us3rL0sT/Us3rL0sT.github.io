@@ -3,7 +3,7 @@ from pathlib import Path
 from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
-URL = 'https://raw.githubusercontent.com/cleveradssolutions/App-ads.txt/main/app-ads.txt'
+URL = 'https://cas.ai/app-ads.txt'
 
 
 def merge(custom, cas):
@@ -12,16 +12,18 @@ def merge(custom, cas):
     records = [line for line in cas.splitlines() if ',' in line and not line.startswith('#')]
     if len(records) < 1000:
         raise ValueError('CAS list looks truncated; leaving app-ads.txt unchanged')
-    seen = set()
-    output = []
-    for line in (custom.rstrip() + '\n\n' + cas.rstrip()).splitlines():
-        value = line.split('#', 1)[0].strip()
-        if ',' in value:
-            parts = [part.strip() for part in value.split(',')]
-            key = (parts[0].lower(), *parts[1:])
-            if key in seen:
-                continue
-            seen.add(key)
+    # Keep the CAS dashboard file intact, followed by our CAS ID and other ad networks.
+    def record_key(line):
+        parts = [part.strip() for part in line.split('#', 1)[0].split(',')]
+        return (parts[0].lower(), *parts[1:])
+
+    seen = {record_key(line) for line in cas.splitlines()}
+    output = [cas.rstrip()]
+    for line in custom.splitlines():
+        key = record_key(line)
+        if not key[0] or key in seen:
+            continue
+        seen.add(key)
         output.append(line)
     return '\n'.join(output) + '\n'
 
@@ -32,5 +34,5 @@ if __name__ == '__main__':
     result = merge((ROOT / 'app-ads-custom.txt').read_text(), cas)
     target = ROOT / 'app-ads.txt'
     temporary = target.with_suffix('.tmp')
-    temporary.write_bytes(result.replace('\n', '\r\n').encode('utf-8'))
+    temporary.write_bytes(result.encode('utf-8'))
     temporary.replace(target)
