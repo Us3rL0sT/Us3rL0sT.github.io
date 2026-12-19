@@ -6442,6 +6442,48 @@ smaato.com, 1100060573, RESELLER, 07bcf65f187117b4
 vdo.ai, 20082, DIRECT
 video.unrulymedia.com, 612539011, RESELLER
 
+# CAS.ai Android dashboard additions (2026-12-20)
+adform.com, 1633, RESELLER
+adform.com, 2795, RESELLER
+adform.com, 2967, RESELLER
+adform.com, 3141, RESELLER
+adview.com, 53849096, RESELLER, 1b2cc038a11ea319
+algorix.co, 54190, RESELLER
+appnexus.com, 12501, RESELLER
+appnexus.com, 14808, RESELLER, f5ab79cb980f11d1
+appnexus.com, 15670, RESELLER, f5ab79cb980f11d1
+appnexus.com, 2764, RESELLER
+chocolateplatform.com, 14630, RESELLER, 49a66ce31a704197
+conversantmedia.com, 100141, RESELLER
+conversantmedia.com, 100396, RESELLER
+conversantmedia.com, 101145, RESELLER
+e-planning.net, 949b688810cb7439, RESELLER, c1ba615865ed87b2
+freewheel.tv, 1568036, RESELLER
+freewheel.tv, 1568041, RESELLER
+freewheel.tv, 535851-r-523319, RESELLER
+freewheel.tv, 536359-r-523319, RESELLER
+indexexchange.com, 184738, RESELLER
+indexexchange.com, 196124, RESELLER
+inmobi.com, 9e311c7a68e94888aac7fbb4272381e2, RESELLER
+lunamedia.io, bfacf5e017bb11edb41173b0ca2c748c, RESELLER, 524ecb396915caaf
+media.net, 8CU95VZK4, RESELLER
+media.net, 8CUCN7U08, RESELLER
+media.net, 8cuh5vf7j, RESELLER
+onetag.com, 6b859b96c564fbe, RESELLER
+pubmatic.com, 156557, RESELLER, 5d62403b186f2ace
+sharethrough.com, 3837, RESELLER, 060d053dcf45cbf3
+sharethrough.com, 6010, RESELLER, 060d053dcf45cbf3
+smartadserver.com, 1331, RESELLER, 060d053dcf45cbf3
+smartadserver.com, 3564, RESELLER
+smartadserver.com, 4012, RESELLER
+smartadserver.com, 4342, RESELLER
+smartadserver.com, 4881, RESELLER
+smartadserver.com, 5302, RESELLER, 060d053dcf45cbf3
+smartadserver.com, 6010, RESELLER, 060d053dcf45cbf3
+themediagrid.com, a7ojmu, DIRECT, 9fac4a4a87c2a44f
+triplelift.com, 12552, RESELLER
+vidazoo.com, 6a04bf983b6b70e1f48a52c2, RESELLER, b6ada874b4d7d0b2
+
 # CAS.ai Updated Dec 14, 2026
 OwnerDomain=cas.ai
 cas.ai, 922e6092, DIRECT
